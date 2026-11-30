@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Puerta de calidad local (Quality Gate) - Bendix & Ekman, Fig. 3
+# Prohibido publicar (upload integration) con pruebas en rojo.
+echo "[quality-gate] Ejecutando suite completa (unitarias + aceptación) antes del push..."
+if ! npm test --silent; then
+  echo "[quality-gate] PUSH BLOQUEADO: hay pruebas en ROJO. Corrija o revierta antes de publicar." >&2
+  exit 1
+fi
+echo "[quality-gate] VERDE: push autorizado."
