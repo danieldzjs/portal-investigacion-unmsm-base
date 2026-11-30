@@ -13,4 +13,12 @@ describe('gestor_articulos.calcularImpacto', () => {
   it('trata citas ausentes como cero', () => {
     assert.deepStrictEqual(calcularImpacto({}).citas, 0);
   });
+
+  it('[US-12] asigna el cuartil Web of Science según la posición JIF', () => {
+    assert.strictEqual(calcularImpacto({ citas: 3, rankJif: 5, totalCategoriaJif: 100 }).cuartilWoS, 'Q1');
+    assert.strictEqual(calcularImpacto({ citas: 3, rankJif: 40, totalCategoriaJif: 100 }).cuartilWoS, 'Q2');
+    assert.strictEqual(calcularImpacto({ citas: 3, rankJif: 60, totalCategoriaJif: 100 }).cuartilWoS, 'Q3');
+    assert.strictEqual(calcularImpacto({ citas: 3, rankJif: 90, totalCategoriaJif: 100 }).cuartilWoS, 'Q4');
+    assert.strictEqual(calcularImpacto({ citas: 3 }).cuartilWoS, null);
+  });
 });
