@@ -2,14 +2,14 @@
 // [US-07] Pasos de la prueba de aceptación automatizada
 const { Given, When, Then } = require('@cucumber/cucumber');
 const assert = require('assert');
-const PerfilUsuario = require('../../src/modules/investigador_principal/investigador');
+const InvestigadorPrincipal = require('../../src/modules/investigador_principal/investigador');
 const { LineaInvestigacionService } = require('../../src/modules/investigacion/services');
 const { LineaInvestigacionRepository } = require('../../src/modules/investigacion/repository');
 
 Given('un investigador principal de la facultad {string} con RENACYT {string}', function (facultad, renacyt) {
   this.repo = new LineaInvestigacionRepository();
   this.service = new LineaInvestigacionService(this.repo);
-  this.investigador = new PerfilUsuario({ dni: '12345678', nombres: 'Ana Ríos', facultad, renacyt });
+  this.investigador = new InvestigadorPrincipal({ dni: '12345678', nombres: 'Ana Ríos', facultad, renacyt });
   this.error = null;
   this.linea = null;
 });
