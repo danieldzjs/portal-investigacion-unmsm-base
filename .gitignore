@@ -1,20 +1,40 @@
-# Dependencias
+# =====================================================================
+# Portal de Investigación UNMSM - Identificación de Configuración (SCM)
+# Regla: aquí sólo se listan ARTEFACTOS PRIVADOS / VOLÁTILES.
+# Todo lo demás (src/, tests/, features/, migrations/, scripts/,
+# package.json, package-lock.json, .env.example) es un CI oficial.
+# =====================================================================
+
+# --- Dependencias (se reconstruyen con `npm ci` desde package-lock.json)
 node_modules/
+.npm/
+.pnpm-store/
+jspm_packages/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+*.tgz
 
-# Variables de entorno y secretos
+# --- Entornos virtuales (por si se agregan utilitarios en Python)
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# --- Variables de entorno y secretos (credenciales reales NUNCA se versionan)
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
+*.pem
+*.key
 
-# Reportes y logs de Cucumber y pruebas
+# --- Reportes, cobertura y logs de pruebas (se regeneran en cada corrida)
 report/
 reports/
+coverage/
+.nyc_output/
 cucumber-report.html
 cucumber-report.json
 cucumber-json/
@@ -22,9 +42,13 @@ test-results/
 logs/
 *.log
 
-# Entornos de desarrollo y carpetas del sistema
-.DS_Store
-Thumbs.db
+# --- Artefactos de build / release (se derivan del código fuente)
+dist/
+build/
+out/
+target/
+
+# --- Preferencias de IDE y del sistema operativo
 .vscode/
 .idea/
 *.suo
@@ -32,8 +56,6 @@ Thumbs.db
 *.njsproj
 *.sln
 *.swp
-
-# Builds (si compilas tu código a TypeScript o Babel)
-dist/
-build/
-out/
+*~
+.DS_Store
+Thumbs.db
