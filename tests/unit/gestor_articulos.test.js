@@ -18,4 +18,18 @@ describe('gestor_articulos.calcularImpacto', () => {
     assert.strictEqual(calcularImpacto({ citas: 5, rankScopus: 10, totalCategoriaScopus: 200 }).percentilScopus, 96);
     assert.strictEqual(calcularImpacto({ citas: 5 }).percentilScopus, null);
   });
+
+  it('[US-12] asigna el cuartil Web of Science según la posición JIF', () => {
+    assert.strictEqual(calcularImpacto({ citas: 3, rankJif: 5, totalCategoriaJif: 100 }).cuartilWoS, 'Q1');
+    assert.strictEqual(calcularImpacto({ citas: 3, rankJif: 40, totalCategoriaJif: 100 }).cuartilWoS, 'Q2');
+    assert.strictEqual(calcularImpacto({ citas: 3, rankJif: 60, totalCategoriaJif: 100 }).cuartilWoS, 'Q3');
+    assert.strictEqual(calcularImpacto({ citas: 3, rankJif: 90, totalCategoriaJif: 100 }).cuartilWoS, 'Q4');
+    assert.strictEqual(calcularImpacto({ citas: 3 }).cuartilWoS, null);
+  });
+
+  it('[US-11][US-12] un artículo indexado en ambas bases reporta ambas métricas', () => {
+    const r = calcularImpacto({ citas: 40, rankScopus: 1, totalCategoriaScopus: 100, rankJif: 1, totalCategoriaJif: 100 });
+    assert.strictEqual(r.percentilScopus, 100);
+    assert.strictEqual(r.cuartilWoS, 'Q1');
+  });
 });
