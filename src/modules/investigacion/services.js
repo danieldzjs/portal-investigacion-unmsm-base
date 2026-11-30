@@ -1,6 +1,6 @@
 'use strict';
 // [US-07] Registro de línea de investigación con código RENACYT
-const PerfilUsuario = require('../usuario/perfil');
+const PerfilUsuario = require('../investigador_principal/investigador');
 
 /**
  * Código RENACYT: una letra seguida de 7 dígitos (p. ej. P0012345).

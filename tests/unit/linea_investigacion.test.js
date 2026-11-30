@@ -2,7 +2,7 @@
 // [US-07] Registro de línea de investigación con código RENACYT
 const { describe, it, beforeEach } = require('node:test');
 const assert = require('node:assert');
-const PerfilUsuario = require('../../src/modules/usuario/perfil');
+const PerfilUsuario = require('../../src/modules/investigador_principal/investigador');
 const { LineaInvestigacionService, RENACYT_REGEX } = require('../../src/modules/investigacion/services');
 const { LineaInvestigacionRepository } = require('../../src/modules/investigacion/repository');
 

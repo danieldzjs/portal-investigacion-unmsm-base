@@ -2,7 +2,7 @@
 // [US-07] Pasos de la prueba de aceptación automatizada
 const { Given, When, Then } = require('@cucumber/cucumber');
 const assert = require('assert');
-const PerfilUsuario = require('../../src/modules/usuario/perfil');
+const PerfilUsuario = require('../../src/modules/investigador_principal/investigador');
 const { LineaInvestigacionService } = require('../../src/modules/investigacion/services');
 const { LineaInvestigacionRepository } = require('../../src/modules/investigacion/repository');
 

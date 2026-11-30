@@ -1,7 +1,7 @@
 'use strict';
 const { describe, it } = require('node:test');
 const assert = require('node:assert');
-const PerfilUsuario = require('../../src/modules/usuario/perfil');
+const PerfilUsuario = require('../../src/modules/investigador_principal/investigador');
 
 describe('PerfilUsuario', () => {
   it('crea un perfil con DNI de 8 dígitos', () => {
