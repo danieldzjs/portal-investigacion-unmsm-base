@@ -4,7 +4,11 @@
     "description": "Boilerplate base para el Portal de Investigación de la UNMSM - Laboratorio de CI/CD",
     "main": "src/controllers/researchController.js",
     "scripts": {
-        "test:cucumber": "cucumber-js features/**/*.feature"
+        "test": "npm run test:unit && npm run test:cucumber",
+        "test:unit": "node --test \"tests/unit/**/*.test.js\"",
+        "test:coverage": "node --test --experimental-test-coverage --test-coverage-lines=90 --test-coverage-branches=85 --test-coverage-functions=90 \"tests/unit/**/*.test.js\"",
+        "test:cucumber": "cucumber-js features/**/*.feature",
+        "test:acceptance": "cucumber-js features/**/*.feature --format progress --format junit:reports/acceptance_audit.xml"
     },
     "dependencies": {
         "@cucumber/cucumber": "^10.3.1"
