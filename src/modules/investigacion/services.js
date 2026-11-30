@@ -1,6 +1,6 @@
 'use strict';
 // [US-07] Registro de línea de investigación con código RENACYT
-const PerfilUsuario = require('../usuario/perfil');
+const InvestigadorPrincipal = require('../investigador_principal/investigador');
 
 /**
  * Código RENACYT: una letra seguida de 7 dígitos (p. ej. P0012345).
@@ -17,7 +17,7 @@ class LineaInvestigacionService {
   }
 
   registrar({ investigador, nombre, codigoRenacyt, facultad }) {
-    if (!(investigador instanceof PerfilUsuario)) {
+    if (!(investigador instanceof InvestigadorPrincipal)) {
       throw new Error('INVESTIGADOR_REQUERIDO');
     }
     if (!investigador.esInvestigadorPrincipal()) {

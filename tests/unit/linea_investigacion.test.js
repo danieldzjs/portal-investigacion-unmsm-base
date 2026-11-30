@@ -2,7 +2,7 @@
 // [US-07] Registro de línea de investigación con código RENACYT
 const { describe, it, beforeEach } = require('node:test');
 const assert = require('node:assert');
-const PerfilUsuario = require('../../src/modules/usuario/perfil');
+const InvestigadorPrincipal = require('../../src/modules/investigador_principal/investigador');
 const { LineaInvestigacionService, RENACYT_REGEX } = require('../../src/modules/investigacion/services');
 const { LineaInvestigacionRepository } = require('../../src/modules/investigacion/repository');
 
@@ -14,7 +14,7 @@ describe('[US-07] LineaInvestigacionService.registrar', () => {
   beforeEach(() => {
     repo = new LineaInvestigacionRepository();
     service = new LineaInvestigacionService(repo);
-    investigador = new PerfilUsuario({ dni: '12345678', nombres: 'Ana Ríos', facultad: 'FISI', renacyt: 'P0012345' });
+    investigador = new InvestigadorPrincipal({ dni: '12345678', nombres: 'Ana Ríos', facultad: 'FISI', renacyt: 'P0012345' });
   });
 
   it('CA-1: acepta un código RENACYT válido y lo normaliza a mayúsculas', () => {
@@ -66,7 +66,7 @@ describe('[US-07] LineaInvestigacionService.registrar', () => {
   });
 
   it('sólo un investigador principal puede registrar líneas', () => {
-    const sinRenacyt = new PerfilUsuario({ dni: '87654321', nombres: 'Luis Paz', facultad: 'FISI' });
+    const sinRenacyt = new InvestigadorPrincipal({ dni: '87654321', nombres: 'Luis Paz', facultad: 'FISI' });
     assert.throws(
       () => service.registrar({ investigador: sinRenacyt, nombre: 'Línea X', codigoRenacyt: 'P0012345', facultad: 'FISI' }),
       /NO_ES_INVESTIGADOR_PRINCIPAL/

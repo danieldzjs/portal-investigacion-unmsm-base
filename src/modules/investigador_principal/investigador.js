@@ -1,11 +1,9 @@
 'use strict';
 
 /**
- * Perfil de usuario del Portal de Investigación UNMSM.
- * Deuda técnica conocida: el módulo usa el nombre genérico "usuario"
- * aunque en la práctica sólo modela investigadores.
+ * Investigador principal del Portal de Investigación UNMSM.
  */
-class PerfilUsuario {
+class InvestigadorPrincipal {
   constructor({ dni, nombres, facultad, renacyt = null }) {
     if (!/^\d{8}$/.test(String(dni))) {
       throw new Error('DNI_INVALIDO');
@@ -22,4 +20,4 @@ class PerfilUsuario {
   }
 }
 
-module.exports = PerfilUsuario;
+module.exports = InvestigadorPrincipal;
