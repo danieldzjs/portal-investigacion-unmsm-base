@@ -13,4 +13,9 @@ describe('gestor_articulos.calcularImpacto', () => {
   it('trata citas ausentes como cero', () => {
     assert.deepStrictEqual(calcularImpacto({}).citas, 0);
   });
+
+  it('[US-11] calcula el percentil CiteScore de Scopus', () => {
+    assert.strictEqual(calcularImpacto({ citas: 5, rankScopus: 10, totalCategoriaScopus: 200 }).percentilScopus, 96);
+    assert.strictEqual(calcularImpacto({ citas: 5 }).percentilScopus, null);
+  });
 });
