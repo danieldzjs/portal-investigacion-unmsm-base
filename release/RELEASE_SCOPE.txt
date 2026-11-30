@@ -1,0 +1,6 @@
+# Alcance contractual del release v1.0.0 (historias comprometidas en el Planning Game)
+# formato: ID_HISTORIA | descripción
+RENIEC-BASE | Validación de coautores contra RENIEC (funcionalidad heredada del proyecto base)
+US-07 | Registro de línea de investigación con código RENACYT
+US-11 | Percentil de impacto Scopus (CiteScore)
+US-12 | Cuartil Web of Science (JCR)
